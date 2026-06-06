@@ -4,7 +4,6 @@
   "typescript": true,
   "packageManager": "npm",
   "includeExamples": false,
-  "tailwind": true,
   "addOnOptions": {
     "drizzle": {
       "database": "postgresql"

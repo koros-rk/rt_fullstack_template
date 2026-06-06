@@ -1,14 +1,18 @@
+import { Providers } from '#/app/providers/providers.tsx'
+import { Code, Flex, Heading, Text } from '@radix-ui/themes'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
-      </p>
-    </div>
+    <Providers>
+      <Flex direction={'column'}>
+        <Heading size={'1'}>Welcome to TanStack Start</Heading>
+        <Text size={'2'}>
+          Edit <Code>src/routes/index.tsx</Code> to get started.
+        </Text>
+      </Flex>
+    </Providers>
   )
 }

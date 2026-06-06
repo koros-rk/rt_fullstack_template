@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 
-import { Button } from './button'
+import { TestComponent } from './test-component.tsx'
 
 const meta = {
   title: 'Form/Button',
-  component: Button,
+  component: TestComponent,
   parameters: {
     layout: 'centered',
   },
   tags: ['autodocs'],
   args: { onClick: fn() },
-} satisfies Meta<typeof Button>
+} satisfies Meta<typeof TestComponent>
 
 export default meta
 type Story = StoryObj<typeof meta>
