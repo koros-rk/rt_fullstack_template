@@ -1,10 +1,7 @@
-import { QueryClient } from '@tanstack/react-query'
+import { getQueryClient } from '#/app/clients/query-client.ts'
 
 export function getContext() {
-  const queryClient = new QueryClient()
-
-  return {
-    queryClient,
-  }
+  const queryClient = getQueryClient()
+  return { queryClient }
 }
 export default function TanstackQueryProvider() {}

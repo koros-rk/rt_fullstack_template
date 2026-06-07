@@ -11,11 +11,30 @@ declare module '@tanstack/react-query' {
   }
 }
 
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    mutations: { networkMode: 'online' },
-  },
-})
+function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 30_000,
+      },
+    },
+  })
+}
+
+let browserQueryClient: QueryClient | undefined
+
+export function getQueryClient() {
+  if (typeof window === 'undefined') {
+    return makeQueryClient()
+  }
+
+  if (!browserQueryClient) {
+    browserQueryClient = makeQueryClient()
+  }
+
+  window.__TANSTACK_QUERY_CLIENT__ = browserQueryClient
+  return browserQueryClient
+}
 
 // TypeScript only:
 declare global {
@@ -24,5 +43,3 @@ declare global {
     __TANSTACK_QUERY_CLIENT__: import('@tanstack/query-core').QueryClient
   }
 }
-
-window.__TANSTACK_QUERY_CLIENT__ = queryClient

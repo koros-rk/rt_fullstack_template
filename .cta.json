@@ -1,5 +1,5 @@
 {
-  "projectName": "rt_frontend_template",
+  "projectName": "rt_fullstack_template",
   "mode": "file-router",
   "typescript": true,
   "packageManager": "npm",
