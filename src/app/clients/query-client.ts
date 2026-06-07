@@ -30,9 +30,9 @@ export function getQueryClient() {
 
   if (!browserQueryClient) {
     browserQueryClient = makeQueryClient()
+    window.__TANSTACK_QUERY_CLIENT__ = browserQueryClient
   }
 
-  window.__TANSTACK_QUERY_CLIENT__ = browserQueryClient
   return browserQueryClient
 }
 

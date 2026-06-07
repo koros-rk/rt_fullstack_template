@@ -1,4 +1,4 @@
-import { CreateOrganizationSchema } from '#/entities/organization/schemas/create-organization.schema.ts'
+import { CreateOrganizationSchema } from '#/entities/organization/schemas/organization/create-organization.schema.ts'
 import { auth } from '#/server/better-auth/auth.ts'
 import { createServerFn } from '@tanstack/react-start'
 import { getRequestHeaders } from '@tanstack/react-start/server'

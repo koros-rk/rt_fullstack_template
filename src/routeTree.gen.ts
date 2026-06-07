@@ -13,7 +13,6 @@ import { Route as OrganizationsRouteRouteImport } from './routes/organizations/r
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OrganizationsIndexRouteImport } from './routes/organizations/index'
-import { Route as OrganizationsOrganizationRouteImport } from './routes/organizations/$organization'
 import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
 import { Route as ApiSeedRouteImport } from './routes/api/seed'
@@ -39,12 +38,6 @@ const OrganizationsIndexRoute = OrganizationsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => OrganizationsRouteRoute,
 } as any)
-const OrganizationsOrganizationRoute =
-  OrganizationsOrganizationRouteImport.update({
-    id: '/$organization',
-    path: '/$organization',
-    getParentRoute: () => OrganizationsRouteRoute,
-  } as any)
 const AuthSignUpRoute = AuthSignUpRouteImport.update({
   id: '/sign-up',
   path: '/sign-up',
@@ -73,7 +66,6 @@ export interface FileRoutesByFullPath {
   '/api/seed': typeof ApiSeedRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
-  '/organizations/$organization': typeof OrganizationsOrganizationRoute
   '/organizations/': typeof OrganizationsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -83,7 +75,6 @@ export interface FileRoutesByTo {
   '/api/seed': typeof ApiSeedRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
-  '/organizations/$organization': typeof OrganizationsOrganizationRoute
   '/organizations': typeof OrganizationsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -95,7 +86,6 @@ export interface FileRoutesById {
   '/api/seed': typeof ApiSeedRoute
   '/auth/sign-in': typeof AuthSignInRoute
   '/auth/sign-up': typeof AuthSignUpRoute
-  '/organizations/$organization': typeof OrganizationsOrganizationRoute
   '/organizations/': typeof OrganizationsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -108,7 +98,6 @@ export interface FileRouteTypes {
     | '/api/seed'
     | '/auth/sign-in'
     | '/auth/sign-up'
-    | '/organizations/$organization'
     | '/organizations/'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
@@ -118,7 +107,6 @@ export interface FileRouteTypes {
     | '/api/seed'
     | '/auth/sign-in'
     | '/auth/sign-up'
-    | '/organizations/$organization'
     | '/organizations'
     | '/api/auth/$'
   id:
@@ -129,7 +117,6 @@ export interface FileRouteTypes {
     | '/api/seed'
     | '/auth/sign-in'
     | '/auth/sign-up'
-    | '/organizations/$organization'
     | '/organizations/'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
@@ -170,13 +157,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/organizations/'
       preLoaderRoute: typeof OrganizationsIndexRouteImport
-      parentRoute: typeof OrganizationsRouteRoute
-    }
-    '/organizations/$organization': {
-      id: '/organizations/$organization'
-      path: '/$organization'
-      fullPath: '/organizations/$organization'
-      preLoaderRoute: typeof OrganizationsOrganizationRouteImport
       parentRoute: typeof OrganizationsRouteRoute
     }
     '/auth/sign-up': {
@@ -225,12 +205,10 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 )
 
 interface OrganizationsRouteRouteChildren {
-  OrganizationsOrganizationRoute: typeof OrganizationsOrganizationRoute
   OrganizationsIndexRoute: typeof OrganizationsIndexRoute
 }
 
 const OrganizationsRouteRouteChildren: OrganizationsRouteRouteChildren = {
-  OrganizationsOrganizationRoute: OrganizationsOrganizationRoute,
   OrganizationsIndexRoute: OrganizationsIndexRoute,
 }
 

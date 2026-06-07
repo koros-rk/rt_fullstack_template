@@ -1,21 +1,25 @@
 import { authClient } from '#/server/better-auth/auth-client.ts'
 import { redirect } from '@tanstack/react-router'
+import { createIsomorphicFn } from '@tanstack/react-start'
+import { getRequestHeaders } from '@tanstack/react-start/server'
 
-export const isGuest = async () => {
-  const [session, organization] = await Promise.all([
-    authClient.getSession(),
-    authClient.organization.getFullOrganization(),
-  ])
+export const isGuest = createIsomorphicFn()
+  .client(async () => {
+    const session = await authClient.getSession({
+      fetchOptions: { credentials: 'include' },
+    })
 
-  if (session.data !== null) {
-    if (organization.data) {
-      throw redirect({
-        to: `/organizations/$organization`,
-        params: { organization: organization.data.slug },
-        replace: true,
-      })
-    } else {
+    if (session.data !== null) {
       throw redirect({ to: `/organizations`, replace: true })
     }
-  }
-}
+  })
+  .server(async () => {
+    const headers = getRequestHeaders()
+    const session = await authClient.getSession({
+      fetchOptions: { headers },
+    })
+
+    if (session.data !== null) {
+      throw redirect({ to: `/organizations`, replace: true })
+    }
+  })
