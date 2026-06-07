@@ -1,7 +1,7 @@
 import { auth } from '#/server/better-auth/auth.ts'
 import { db } from '#/server/db'
 import { user } from '#/server/models/authorization/user.model.ts'
-import { SLUGIFY_OPTIONS } from '#/shared/settings/slugify-options.ts'
+import { SLUGIFY } from '#/shared/settings/slugify.ts'
 import { eq } from 'drizzle-orm'
 import slugify from 'slugify'
 
@@ -27,7 +27,7 @@ export const authBootstrap = async () => {
     const new_organization = await auth.api.createOrganization({
       body: {
         name: 'Admin Organization',
-        slug: slugify('Admin Organization', SLUGIFY_OPTIONS),
+        slug: slugify('Admin Organization', SLUGIFY),
         keepCurrentActiveOrganization: false,
         userId: new_admin.user.id,
       },

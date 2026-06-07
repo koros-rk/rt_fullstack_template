@@ -1,4 +1,4 @@
-export type SlugifyOptions = {
+export type Slugify = {
   replacement?: string
   remove?: RegExp
   lower?: boolean
@@ -7,7 +7,7 @@ export type SlugifyOptions = {
   trim?: boolean
 }
 
-export const SLUGIFY_OPTIONS: SlugifyOptions = {
+export const SLUGIFY: Slugify = {
   replacement: '-',
   lower: true,
   strict: true,
