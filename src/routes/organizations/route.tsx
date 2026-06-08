@@ -1,5 +1,6 @@
 import { isAuthorized } from '#/entities/authorization/guards/isAuthorized.ts'
-import { Container } from '@radix-ui/themes'
+import { Header } from '#/widgets/general/header/ui/header.tsx'
+import { Container, Flex } from '@radix-ui/themes'
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/organizations')({
@@ -9,8 +10,11 @@ export const Route = createFileRoute('/organizations')({
 
 function RouteComponent() {
   return (
-    <Container>
-      <Outlet />
-    </Container>
+    <Flex height={'100vh'} direction={'column'}>
+      <Header />
+      <Container height={'100%'}>
+        <Outlet />
+      </Container>
+    </Flex>
   )
 }

@@ -11,7 +11,7 @@ import { createCollection } from '@tanstack/react-db'
 const OrganizationCollectionOptions = (data: ListMembers) =>
   queryCollectionOptions({
     queryClient: getQueryClient(),
-    queryKey: ['collection:member'],
+    queryKey: ['collection:member', { data }],
     getKey: (item) => item.id,
     queryFn: () => ListMembersContract({ data }),
     schema: MemberSchema,

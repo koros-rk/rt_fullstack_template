@@ -7,3 +7,5 @@ export const SignInSchema = z.object({
   rememberMe: z.boolean().optional(),
   callbackUrl: z.httpUrl().optional(),
 })
+
+export type SignIn = z.infer<typeof SignInSchema>

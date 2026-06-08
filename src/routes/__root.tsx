@@ -2,6 +2,8 @@ import '@radix-ui/themes/styles.css'
 
 import { Providers } from '#/app/clients/providers.tsx'
 import { getLocale } from '#/app/integrations/paraglide/runtime'
+import { getAppearanceCookie } from '#/shared/stores/theme-mode/appearance.actions.ts'
+import { AppearanceProvider } from '#/shared/stores/theme-mode/appearance.provider.ts'
 import type { QueryClient } from '@tanstack/react-query'
 import {
   HeadContent,
@@ -18,6 +20,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   beforeLoad: async () => {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('lang', getLocale())
+    }
+  },
+  loader: async () => {
+    return {
+      appearance: await getAppearanceCookie(),
     }
   },
 
@@ -37,13 +44,17 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 
 function RootDocument({ children }: PropsWithChildren) {
+  const { appearance } = Route.useLoaderData()
+
   return (
     <html lang={getLocale()}>
       <head>
         <HeadContent />
       </head>
       <body style={{ margin: 0 }}>
-        <Providers>{children}</Providers>
+        <AppearanceProvider appearance={appearance}>
+          <Providers>{children}</Providers>
+        </AppearanceProvider>
         <Scripts />
       </body>
     </html>

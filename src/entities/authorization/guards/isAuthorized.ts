@@ -10,7 +10,7 @@ export const isAuthorized = createIsomorphicFn()
     })
 
     if (session.data === null) {
-      throw redirect({ to: '/auth/sign-in', replace: true })
+      throw redirect({ to: '/', replace: true })
     }
   })
   .server(async () => {
@@ -20,6 +20,6 @@ export const isAuthorized = createIsomorphicFn()
     })
 
     if (session.data === null) {
-      throw redirect({ to: '/auth/sign-in', replace: true })
+      throw redirect({ to: '/', replace: true })
     }
   })

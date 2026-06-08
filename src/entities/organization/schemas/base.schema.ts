@@ -19,6 +19,7 @@ export const MemberSchema = createSelectSchema(member, {
 })
 export const WorkspaceSchema = createSelectSchema(workspace, {
   id: z.uuidv7(),
+  organizationId: z.uuidv7(),
 })
 
 export type Organization = z.output<typeof OrganizationSchema>

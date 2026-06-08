@@ -8,3 +8,5 @@ export const SignUpSchema = z.object({
   image: z.httpUrl().optional(),
   callbackURL: z.httpUrl().optional(),
 })
+
+export type SignUp = z.infer<typeof SignUpSchema>

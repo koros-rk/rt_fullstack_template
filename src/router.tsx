@@ -5,17 +5,17 @@ import { getContext } from '#/app/integrations/tanstack-query/root-provider'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 
 export function getRouter() {
-  const context = getContext()
+  const { queryClient } = getContext()
 
   const router = createTanStackRouter({
     routeTree,
-    context,
+    context: { queryClient },
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
   })
 
-  setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient })
+  setupRouterSsrQueryIntegration({ router, queryClient })
 
   return router
 }

@@ -1,4 +1,4 @@
-import { SignOutContract } from '#/entities/authorization/contracts/sign-out.contract.ts'
+import { authClient } from '#/server/better-auth/auth-client.ts'
 import { errorHandler } from '#/shared/lib/error-handler/error-handler.ts'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
@@ -8,7 +8,9 @@ export const useSignOut = () => {
 
   return useMutation({
     mutationKey: ['signOut'],
-    mutationFn: SignOutContract,
+    mutationFn: () => {
+      return authClient.signOut()
+    },
     onError: errorHandler,
     onSuccess: () => {
       router.invalidate()
