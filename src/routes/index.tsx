@@ -1,4 +1,4 @@
-import { isGuest } from '#/entities/authorization/guards/isGuest.ts'
+import { isGuest } from '#/entities/authorization/client/guards/isGuest.ts'
 import { Header } from '#/widgets/general/header/ui/header.tsx'
 import { Container, Flex, Text } from '@radix-ui/themes'
 import { createFileRoute } from '@tanstack/react-router'

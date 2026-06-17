@@ -1,4 +1,4 @@
-import { user } from '#/server/models/authorization/user.model.ts'
+import { user } from '#/app/server/models/authorization/user.model.ts'
 import { createSelectSchema } from 'drizzle-zod'
 import { z } from 'zod'
 

@@ -1,16 +1,20 @@
 import '@radix-ui/themes/styles.css'
 
 import { Providers } from '#/app/clients/providers.tsx'
-import { getLocale } from '#/app/integrations/paraglide/runtime'
+import { getLocale } from '#/app/paraglide/runtime'
 import { getAppearanceCookie } from '#/shared/stores/theme-mode/appearance.actions.ts'
 import { AppearanceProvider } from '#/shared/stores/theme-mode/appearance.provider.ts'
+import { HomeIcon } from '@radix-ui/react-icons'
+import { Button, Container, Flex, Heading } from '@radix-ui/themes'
 import type { QueryClient } from '@tanstack/react-query'
 import {
   HeadContent,
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
-import type { PropsWithChildren } from 'react'
+import JsonView from '@uiw/react-json-view'
+import { basicTheme } from '@uiw/react-json-view/basic'
+import type { CSSProperties, PropsWithChildren } from 'react'
 
 interface MyRouterContext {
   queryClient: QueryClient
@@ -41,6 +45,22 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   }),
   shellComponent: RootDocument,
   notFoundComponent: () => <div>404 - Page not found</div>,
+  errorComponent: ({ error }) => {
+    const navigate = Route.useNavigate()
+    return (
+      <Container>
+        <Flex pt={'9'} gap={'4'} direction={'column'}>
+          <Flex justify={'between'}>
+            <Heading>Ups.. Something gone wrong</Heading>
+            <Button onClick={() => navigate({ to: '/' })}>
+              <HomeIcon /> Home
+            </Button>
+          </Flex>
+          <JsonView value={error} style={basicTheme as CSSProperties} />
+        </Flex>
+      </Container>
+    )
+  },
 })
 
 function RootDocument({ children }: PropsWithChildren) {

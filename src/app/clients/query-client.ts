@@ -16,6 +16,10 @@ function makeQueryClient() {
     defaultOptions: {
       queries: {
         staleTime: 30_000,
+        retry: (failureCount, error) => {
+          if (error.message === 'forbidden') return false
+          return failureCount < 3
+        },
       },
     },
   })

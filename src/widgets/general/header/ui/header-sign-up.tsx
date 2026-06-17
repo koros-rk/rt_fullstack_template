@@ -1,8 +1,6 @@
 import { Button, Dialog } from '@radix-ui/themes'
 
 export const HeaderSignUp = () => {
-  // const SignUp = useSignUp()
-
   return (
     <Dialog.Root>
       <Dialog.Trigger>

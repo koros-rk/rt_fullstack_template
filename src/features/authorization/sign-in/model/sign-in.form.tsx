@@ -1,4 +1,4 @@
-import { useSignIn } from '#/entities/authorization/mutations/useSignIn.ts'
+import { useSignIn } from '#/entities/authorization/client/mutations/useSignIn.ts'
 import { SignInSchema } from '#/entities/authorization/schemas/sign-in.schema.ts'
 import { getSignInState } from '#/features/authorization/sign-in/model/sign-in.state.ts'
 import type { FormWrapperProps } from '#/shared/form/components/form-wrapper.tsx'

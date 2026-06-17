@@ -1,7 +1,7 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 
-import { getContext } from '#/app/integrations/tanstack-query/root-provider'
+import { getContext } from '#/app/tanstack-query/root-provider'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 
 export function getRouter() {

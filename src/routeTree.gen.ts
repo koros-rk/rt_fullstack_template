@@ -9,23 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as OrganizationsRouteRouteImport } from './routes/organizations/route'
-import { Route as AuthRouteRouteImport } from './routes/auth/route'
+import { Route as OrganizationRouteRouteImport } from './routes/organization/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as OrganizationsIndexRouteImport } from './routes/organizations/index'
-import { Route as AuthSignUpRouteImport } from './routes/auth/sign-up'
-import { Route as AuthSignInRouteImport } from './routes/auth/sign-in'
-import { Route as ApiSeedRouteImport } from './routes/api/seed'
+import { Route as OrganizationIndexRouteImport } from './routes/organization/index'
+import { Route as OrganizationWorkspacesRouteRouteImport } from './routes/organization/workspaces/route'
+import { Route as OrganizationWorkspacesSlugRouteImport } from './routes/organization/workspaces/$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
-const OrganizationsRouteRoute = OrganizationsRouteRouteImport.update({
-  id: '/organizations',
-  path: '/organizations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRouteRoute = AuthRouteRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const OrganizationRouteRoute = OrganizationRouteRouteImport.update({
+  id: '/organization',
+  path: '/organization',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -33,26 +26,23 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrganizationsIndexRoute = OrganizationsIndexRouteImport.update({
+const OrganizationIndexRoute = OrganizationIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => OrganizationsRouteRoute,
+  getParentRoute: () => OrganizationRouteRoute,
 } as any)
-const AuthSignUpRoute = AuthSignUpRouteImport.update({
-  id: '/sign-up',
-  path: '/sign-up',
-  getParentRoute: () => AuthRouteRoute,
-} as any)
-const AuthSignInRoute = AuthSignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
-  getParentRoute: () => AuthRouteRoute,
-} as any)
-const ApiSeedRoute = ApiSeedRouteImport.update({
-  id: '/api/seed',
-  path: '/api/seed',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const OrganizationWorkspacesRouteRoute =
+  OrganizationWorkspacesRouteRouteImport.update({
+    id: '/workspaces',
+    path: '/workspaces',
+    getParentRoute: () => OrganizationRouteRoute,
+  } as any)
+const OrganizationWorkspacesSlugRoute =
+  OrganizationWorkspacesSlugRouteImport.update({
+    id: '/$slug',
+    path: '/$slug',
+    getParentRoute: () => OrganizationWorkspacesRouteRoute,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -61,88 +51,67 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRouteRouteWithChildren
-  '/organizations': typeof OrganizationsRouteRouteWithChildren
-  '/api/seed': typeof ApiSeedRoute
-  '/auth/sign-in': typeof AuthSignInRoute
-  '/auth/sign-up': typeof AuthSignUpRoute
-  '/organizations/': typeof OrganizationsIndexRoute
+  '/organization': typeof OrganizationRouteRouteWithChildren
+  '/organization/workspaces': typeof OrganizationWorkspacesRouteRouteWithChildren
+  '/organization/': typeof OrganizationIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/organization/workspaces/$slug': typeof OrganizationWorkspacesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRouteRouteWithChildren
-  '/api/seed': typeof ApiSeedRoute
-  '/auth/sign-in': typeof AuthSignInRoute
-  '/auth/sign-up': typeof AuthSignUpRoute
-  '/organizations': typeof OrganizationsIndexRoute
+  '/organization/workspaces': typeof OrganizationWorkspacesRouteRouteWithChildren
+  '/organization': typeof OrganizationIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/organization/workspaces/$slug': typeof OrganizationWorkspacesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/auth': typeof AuthRouteRouteWithChildren
-  '/organizations': typeof OrganizationsRouteRouteWithChildren
-  '/api/seed': typeof ApiSeedRoute
-  '/auth/sign-in': typeof AuthSignInRoute
-  '/auth/sign-up': typeof AuthSignUpRoute
-  '/organizations/': typeof OrganizationsIndexRoute
+  '/organization': typeof OrganizationRouteRouteWithChildren
+  '/organization/workspaces': typeof OrganizationWorkspacesRouteRouteWithChildren
+  '/organization/': typeof OrganizationIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/organization/workspaces/$slug': typeof OrganizationWorkspacesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
-    | '/organizations'
-    | '/api/seed'
-    | '/auth/sign-in'
-    | '/auth/sign-up'
-    | '/organizations/'
+    | '/organization'
+    | '/organization/workspaces'
+    | '/organization/'
     | '/api/auth/$'
+    | '/organization/workspaces/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
-    | '/api/seed'
-    | '/auth/sign-in'
-    | '/auth/sign-up'
-    | '/organizations'
+    | '/organization/workspaces'
+    | '/organization'
     | '/api/auth/$'
+    | '/organization/workspaces/$slug'
   id:
     | '__root__'
     | '/'
-    | '/auth'
-    | '/organizations'
-    | '/api/seed'
-    | '/auth/sign-in'
-    | '/auth/sign-up'
-    | '/organizations/'
+    | '/organization'
+    | '/organization/workspaces'
+    | '/organization/'
     | '/api/auth/$'
+    | '/organization/workspaces/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthRouteRoute: typeof AuthRouteRouteWithChildren
-  OrganizationsRouteRoute: typeof OrganizationsRouteRouteWithChildren
-  ApiSeedRoute: typeof ApiSeedRoute
+  OrganizationRouteRoute: typeof OrganizationRouteRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/organizations': {
-      id: '/organizations'
-      path: '/organizations'
-      fullPath: '/organizations'
-      preLoaderRoute: typeof OrganizationsRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteRouteImport
+    '/organization': {
+      id: '/organization'
+      path: '/organization'
+      fullPath: '/organization'
+      preLoaderRoute: typeof OrganizationRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -152,33 +121,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/organizations/': {
-      id: '/organizations/'
+    '/organization/': {
+      id: '/organization/'
       path: '/'
-      fullPath: '/organizations/'
-      preLoaderRoute: typeof OrganizationsIndexRouteImport
-      parentRoute: typeof OrganizationsRouteRoute
+      fullPath: '/organization/'
+      preLoaderRoute: typeof OrganizationIndexRouteImport
+      parentRoute: typeof OrganizationRouteRoute
     }
-    '/auth/sign-up': {
-      id: '/auth/sign-up'
-      path: '/sign-up'
-      fullPath: '/auth/sign-up'
-      preLoaderRoute: typeof AuthSignUpRouteImport
-      parentRoute: typeof AuthRouteRoute
+    '/organization/workspaces': {
+      id: '/organization/workspaces'
+      path: '/workspaces'
+      fullPath: '/organization/workspaces'
+      preLoaderRoute: typeof OrganizationWorkspacesRouteRouteImport
+      parentRoute: typeof OrganizationRouteRoute
     }
-    '/auth/sign-in': {
-      id: '/auth/sign-in'
-      path: '/sign-in'
-      fullPath: '/auth/sign-in'
-      preLoaderRoute: typeof AuthSignInRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
-    '/api/seed': {
-      id: '/api/seed'
-      path: '/api/seed'
-      fullPath: '/api/seed'
-      preLoaderRoute: typeof ApiSeedRouteImport
-      parentRoute: typeof rootRouteImport
+    '/organization/workspaces/$slug': {
+      id: '/organization/workspaces/$slug'
+      path: '/$slug'
+      fullPath: '/organization/workspaces/$slug'
+      preLoaderRoute: typeof OrganizationWorkspacesSlugRouteImport
+      parentRoute: typeof OrganizationWorkspacesRouteRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -190,36 +152,37 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AuthRouteRouteChildren {
-  AuthSignInRoute: typeof AuthSignInRoute
-  AuthSignUpRoute: typeof AuthSignUpRoute
+interface OrganizationWorkspacesRouteRouteChildren {
+  OrganizationWorkspacesSlugRoute: typeof OrganizationWorkspacesSlugRoute
 }
 
-const AuthRouteRouteChildren: AuthRouteRouteChildren = {
-  AuthSignInRoute: AuthSignInRoute,
-  AuthSignUpRoute: AuthSignUpRoute,
+const OrganizationWorkspacesRouteRouteChildren: OrganizationWorkspacesRouteRouteChildren =
+  {
+    OrganizationWorkspacesSlugRoute: OrganizationWorkspacesSlugRoute,
+  }
+
+const OrganizationWorkspacesRouteRouteWithChildren =
+  OrganizationWorkspacesRouteRoute._addFileChildren(
+    OrganizationWorkspacesRouteRouteChildren,
+  )
+
+interface OrganizationRouteRouteChildren {
+  OrganizationWorkspacesRouteRoute: typeof OrganizationWorkspacesRouteRouteWithChildren
+  OrganizationIndexRoute: typeof OrganizationIndexRoute
 }
 
-const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
-  AuthRouteRouteChildren,
-)
-
-interface OrganizationsRouteRouteChildren {
-  OrganizationsIndexRoute: typeof OrganizationsIndexRoute
+const OrganizationRouteRouteChildren: OrganizationRouteRouteChildren = {
+  OrganizationWorkspacesRouteRoute:
+    OrganizationWorkspacesRouteRouteWithChildren,
+  OrganizationIndexRoute: OrganizationIndexRoute,
 }
 
-const OrganizationsRouteRouteChildren: OrganizationsRouteRouteChildren = {
-  OrganizationsIndexRoute: OrganizationsIndexRoute,
-}
-
-const OrganizationsRouteRouteWithChildren =
-  OrganizationsRouteRoute._addFileChildren(OrganizationsRouteRouteChildren)
+const OrganizationRouteRouteWithChildren =
+  OrganizationRouteRoute._addFileChildren(OrganizationRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthRouteRoute: AuthRouteRouteWithChildren,
-  OrganizationsRouteRoute: OrganizationsRouteRouteWithChildren,
-  ApiSeedRoute: ApiSeedRoute,
+  OrganizationRouteRoute: OrganizationRouteRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

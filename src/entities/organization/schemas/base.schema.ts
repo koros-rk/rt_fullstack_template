@@ -1,7 +1,7 @@
-import { invitation } from '#/server/models/organization/invitation.model.ts'
-import { member } from '#/server/models/organization/member.model.ts'
-import { organization } from '#/server/models/organization/organization.model.ts'
-import { workspace } from '#/server/models/organization/workspace.model.ts'
+import { invitation } from '#/app/server/models/organization/invitation.model.ts'
+import { member } from '#/app/server/models/organization/member.model.ts'
+import { organization } from '#/app/server/models/organization/organization.model.ts'
+import { workspace } from '#/app/server/models/organization/workspace.model.ts'
 import { createSelectSchema } from 'drizzle-zod'
 import { z } from 'zod'
 
